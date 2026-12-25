@@ -1,0 +1,6 @@
+{
+  "name": "Desert Fury",
+  "description": "Cinematic 3D off-road desert and neon rally racing with procedural PBR materials, soft directional shadows, ambient occlusion, and backlit cloth simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
