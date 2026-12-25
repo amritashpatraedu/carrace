@@ -212,6 +212,186 @@ body.paused-hide-opts .modal-opts{display:none}
   position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
   background:#120b07;color:#ffe6c8;font-family:system-ui,sans-serif;font-weight:700;text-align:center;padding:24px;
 }
+
+/* Credits, Garage & Multiplayer compact title controls */
+.menu-sub-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:300px}
+.sub-cta{
+  padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);
+  background:rgba(24,14,8,.84);color:#fff6e8;cursor:pointer;
+  font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.38);
+}
+.sub-cta.mp{border-color:rgba(127,245,232,.65);color:#aefeff;background:rgba(12,32,38,.86)}
+.sub-cta:active{transform:scale(.97);background:rgba(255,148,40,.45)}
+.cred-pill{
+  font-family:system-ui,-apple-system,sans-serif;font-weight:900;font-size:11px;
+  color:#ffe27a;letter-spacing:.04em;
+}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#39e58c;display:inline-block;flex-shrink:0}
+
+/* Armor bar & damage edge flash */
+#arm{width:118px;height:4px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(127,245,232,.35);overflow:hidden;margin-top:1px}
+#arm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#39e58c,#7ff5e8);transition:width .12s linear}
+#arm.low i{background:linear-gradient(90deg,#ff3b30,#ff9a2e)}
+#dmgFlash{
+  position:fixed;inset:0;pointer-events:none;z-index:11;opacity:0;
+  border:6px solid rgba(255,60,30,.75);box-shadow:inset 0 0 60px rgba(255,50,20,.55);
+  transition:opacity .12s ease-out;
+}
+
+/* Dedicated Garage & Multiplayer Modals (zero backdrop-filter over WebGL) */
+.sheet{
+  position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(10,6,4,.76);pointer-events:auto;
+}
+.sheet.open{display:flex}
+.sheet-card{
+  width:100%;max-width:420px;max-height:100%;overflow-y:auto;
+  border-radius:18px;border:1.5px solid var(--line);background:rgba(20,12,7,.96);
+  box-shadow:0 20px 56px rgba(0,0,0,.8);padding:16px;display:flex;flex-direction:column;gap:12px;
+  font-family:system-ui,-apple-system,sans-serif;color:#fff6e8;
+}
+.sheet-card *{touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,220,175,.2);padding-bottom:10px}
+.sheet-title{font-family:"Arial Black","Impact",sans-serif;font-size:21px;letter-spacing:.05em;text-transform:uppercase;color:#fff;margin:0}
+.sheet-close{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.08);color:#fff;font-size:18px;font-weight:800;cursor:pointer;line-height:1;flex-shrink:0;
+}
+.sheet-close:active{background:rgba(255,148,40,.5)}
+
+/* Garage upgrades */
+.gar-balance{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:11px;
+  background:rgba(255,190,60,.1);border:1px solid rgba(255,210,100,.35);font-weight:800;font-size:13px;
+}
+.gar-balance b{font-size:18px;color:#ffe27a;font-variant-numeric:tabular-nums}
+.upg-list{display:flex;flex-direction:column;gap:9px}
+.upg-row{
+  padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,220,175,.2);display:flex;flex-direction:column;gap:7px;
+}
+.upg-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.upg-name{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.upg-sub{font-size:11px;color:#ffd8b0;font-weight:600}
+.upg-pips{display:flex;gap:5px}
+.upg-pip{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.1)}
+.upg-pip.on{background:linear-gradient(90deg,#ff8b2c,#ffe27a);border-color:#ffe48a}
+.upg-btn{
+  padding:8px 12px;border-radius:9px;border:1.5px solid #ffe48a;
+  background:linear-gradient(180deg,#ff9a2e,#d64f0c);color:#1a0b02;
+  font-weight:900;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+}
+.upg-btn:disabled{opacity:.42;cursor:not-allowed;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)}
+.upg-note{font-size:11px;color:#ffd8b0;text-align:center;opacity:.88}
+
+/* Multiplayer Hub & Lobby */
+.mp-meta-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800}
+.mp-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#ffe9c8;
+  font-variant-numeric:tabular-nums;
+}
+.mp-badge.good{border-color:rgba(57,229,140,.55);color:#9bf7c4}
+.mp-badge.fair{border-color:rgba(255,216,77,.6);color:#ffe88a}
+.mp-badge.poor{border-color:rgba(255,90,70,.6);color:#ffaaa0}
+.mp-sec{
+  padding:10px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,220,175,.18);display:flex;flex-direction:column;gap:8px;
+}
+.mp-sec-label{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ffcfa0}
+.mp-row{display:flex;gap:6px;align-items:center}
+.mp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mp-input,.mp-select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,220,175,.3);
+  background:rgba(0,0,0,.42);color:#fff;font-size:12px;font-weight:700;outline:none;
+}
+.mp-input::placeholder{color:rgba(255,220,180,.5)}
+.mp-btn{
+  padding:9px 12px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap;
+}
+.mp-btn.primary{
+  border:1.5px solid #ffe48a;background:linear-gradient(180deg,#ff9a2e,#dc520e);color:#1a0b02;font-weight:900;
+}
+.mp-btn.teal{
+  border:1.5px solid #aefeff;background:linear-gradient(180deg,#5be8dc,#169c92);color:#081c1a;font-weight:900;
+}
+.mp-btn.danger{border-color:rgba(255,100,80,.55);background:rgba(120,25,18,.45);color:#ffd2cc}
+.mp-btn:disabled{opacity:.42;cursor:not-allowed}
+.mp-err{font-size:11px;font-weight:800;color:#ff9e90;background:rgba(180,30,20,.25);border:1px solid rgba(255,90,70,.4);padding:7px 9px;border-radius:8px;display:none}
+.lobby-list{display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto}
+.lobby-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(255,220,175,.16);
+}
+.lobby-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lobby-name{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lobby-sub{font-size:10px;color:#ffd8b0;font-weight:600}
+.room-code-box{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 12px;border-radius:11px;background:rgba(0,0,0,.45);border:1px solid rgba(255,216,77,.45);
+}
+.room-code-val{font-family:monospace;font-size:24px;font-weight:900;letter-spacing:.18em;color:#ffe27a}
+.qr-wrap{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+.qr-wrap img{width:88px;height:88px;border-radius:8px;background:#fff7ec;flex-shrink:0}
+.qr-help{font-size:11px;color:#ffd8b0;line-height:1.35;display:flex;flex-direction:column;gap:6px}
+.roster{display:flex;flex-direction:column;gap:5px;max-height:185px;overflow-y:auto}
+.roster-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-size:12px;
+}
+.roster-left{display:flex;align-items:center;gap:7px;min-width:0;font-weight:800}
+.car-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.6)}
+.roster-tags{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;flex-shrink:0}
+.rtag{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.12);color:#fff}
+.rtag.host{background:rgba(255,190,50,.28);color:#ffe27a}
+.rtag.rdy{background:rgba(57,229,140,.25);color:#9bf7c4}
+.rtag.off{background:rgba(255,80,60,.3);color:#ffb2a8}
+.rtag.spec{background:rgba(120,170,255,.25);color:#b7d7ff}
+
+/* In-race multiplayer overlays */
+#mpPill{
+  position:fixed;top:calc(62px + env(safe-area-inset-top));left:14px;z-index:11;
+  display:none;align-items:center;gap:5px;padding:3px 8px;border-radius:7px;
+  background:rgba(12,8,6,.68);border:1px solid rgba(127,245,232,.4);color:#aefeff;
+  font-family:system-ui,sans-serif;font-size:10px;font-weight:800;pointer-events:none;font-variant-numeric:tabular-nums;
+}
+#mpBoard{
+  position:fixed;top:calc(86px + env(safe-area-inset-top));left:14px;z-index:11;
+  display:none;flex-direction:column;gap:2px;min-width:128px;max-width:170px;
+  padding:5px 7px;border-radius:8px;background:rgba(12,8,6,.6);border:1px solid rgba(255,220,175,.2);
+  font-family:system-ui,sans-serif;font-size:10px;font-weight:800;color:#fff;pointer-events:none;
+}
+.mb-row{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+.mb-row.me{color:#ffe27a}
+.mb-row span:first-child{overflow:hidden;text-overflow:ellipsis;max-width:110px}
+#mpToast{
+  position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  z-index:45;display:none;padding:7px 14px;border-radius:9px;
+  background:rgba(160,40,20,.92);border:1px solid #ffaa88;color:#fff;
+  font-family:system-ui,sans-serif;font-size:12px;font-weight:800;pointer-events:none;
+}
+#mpSpecBar{
+  position:fixed;bottom:calc(110px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  z-index:15;display:none;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;
+  background:rgba(16,10,6,.82);border:1px solid rgba(127,245,232,.45);color:#fff;
+  font-family:system-ui,sans-serif;font-size:11px;font-weight:800;pointer-events:auto;
+}
+#mpSpecBar button{padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:#fff;font-weight:800;cursor:pointer}
+#mpTags{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden;display:none}
+.mp-tag{
+  position:absolute;left:0;top:0;transform:translate3d(-999px,-999px,0);
+  padding:2px 6px;border-radius:5px;background:rgba(14,8,5,.7);border:1px solid rgba(255,255,255,.28);
+  font-family:system-ui,sans-serif;font-size:10px;font-weight:800;color:#fff;white-space:nowrap;
+  will-change:transform;
+}
+#mpResultsBox{display:none;width:100%;max-height:150px;overflow-y:auto;flex-direction:column;gap:4px;text-align:left}
+.mp-res-row{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.06);font-family:system-ui,sans-serif;font-size:12px;font-weight:800}
+.mp-res-row.me{background:rgba(255,190,60,.18);color:#ffe27a}
 </style>
 </head>
 <body data-state="title">
@@ -222,6 +402,7 @@ body.paused-hide-opts .modal-opts{display:none}
       <span class="hud-kicker" id="progLabel">GATE 0/7</span>
       <span class="hud-val" id="time">0.0s</span>
       <div id="bar"><i></i></div>
+      <div id="arm"><i></i></div>
     </div>
     <div class="hud-utils">
       <button class="icon-btn" id="btnMute" tabindex="-1" aria-label="Toggle audio">
@@ -233,6 +414,13 @@ body.paused-hide-opts .modal-opts{display:none}
     </div>
     <div id="turn">STRAIGHT ▲</div>
   </div>
+  <div id="mpPill"></div>
+  <div id="mpBoard"></div>
+  <div id="mpSpecBar">
+    <button id="specPrev" type="button">◀</button>
+    <span id="specName">Spectating</span>
+    <button id="specNext" type="button">▶</button>
+  </div>
   <div id="pos">2<small>nd</small></div>
   <div id="spdWrap">
     <div id="spd">0<span>mph</span></div>
@@ -240,6 +428,9 @@ body.paused-hide-opts .modal-opts{display:none}
   </div>
 </div>
 
+<div id="mpTags"></div>
+<div id="dmgFlash"></div>
+<div id="mpToast">Reconnecting…</div>
 <div id="msg"></div>
 <div id="submsg"></div>
 
@@ -274,6 +465,10 @@ body.paused-hide-opts .modal-opts{display:none}
   <div class="menu-bottom">
     <div id="bestLine">Canyon Sunset · 3 Rivals · 7 Gates</div>
     <button class="cta" id="go" data-start="true">Start Race</button>
+    <div class="menu-sub-row">
+      <button class="sub-cta" id="btnGarage" type="button">Garage <span class="cred-pill" id="titleCreds">250cr</span></button>
+      <button class="sub-cta mp" id="btnMP" type="button"><span class="dot-live"></span>Multiplayer <span id="titleOnline"></span></button>
+    </div>
     <div class="opts-row">
       <button class="opt-btn" id="optEnv">Surface: Desert</button>
       <button class="opt-btn" id="optMode">Mode: Race</button>
@@ -291,8 +486,9 @@ body.paused-hide-opts .modal-opts{display:none}
       <div class="stat"><label id="stat1Label">Time</label><b id="stat1Val">0.0s</b></div>
       <div class="stat"><label id="stat2Label">Place</label><b id="stat2Val">1st</b></div>
       <div class="stat"><label id="stat3Label">Top Speed</label><b id="stat3Val">0 mph</b></div>
-      <div class="stat"><label id="stat4Label">Best</label><b id="stat4Val">--</b></div>
+      <div class="stat"><label id="stat4Label">Credits</label><b id="stat4Val">+0</b></div>
     </div>
+    <div id="mpResultsBox"></div>
     <div class="modal-opts">
       <button class="opt-btn" id="mEnv">Surface: Desert</button>
       <button class="opt-btn" id="mQual">Graphics: Auto</button>
@@ -301,8 +497,163 @@ body.paused-hide-opts .modal-opts{display:none}
     </div>
     <div class="modal-actions">
       <button class="cta" id="modalPrimary" data-start="true">Resume</button>
+      <button class="sec-btn" id="modalGarage">Garage Upgrades</button>
       <button class="sec-btn" id="modalRestart">Restart</button>
       <button class="sec-btn" id="modalHome">Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Garage Upgrades Modal -->
+<div class="sheet" id="garageModal" role="dialog" aria-label="Garage Upgrades">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3 class="sheet-title">Garage</h3>
+      <button class="sheet-close" id="garageClose" type="button" aria-label="Close garage">×</button>
+    </div>
+    <div class="gar-balance">
+      <span>Available Credits</span>
+      <b id="garCredits">250 cr</b>
+    </div>
+    <div class="upg-list" id="upgList"></div>
+    <div class="upg-note">Upgrades apply to single-player &amp; online multiplayer races.</div>
+    <button class="mp-btn primary" id="garageDone" type="button">Done</button>
+  </div>
+</div>
+
+<!-- Multiplayer Hub & Room Lobby Modal -->
+<div class="sheet" id="mpModal" role="dialog" aria-label="Multiplayer Lobby">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3 class="sheet-title">Multiplayer</h3>
+      <button class="sheet-close" id="mpClose" type="button" aria-label="Close multiplayer">×</button>
+    </div>
+    <div class="mp-meta-bar">
+      <span class="mp-badge" id="mpConnBadge">Connecting…</span>
+      <span class="mp-badge" id="mpOnlineBadge">0 Online</span>
+      <span class="mp-badge" id="mpPingBadge">-- ms</span>
+    </div>
+    <div class="mp-err" id="mpErr"></div>
+
+    <!-- Hub View -->
+    <div id="mpHubView" style="display:flex;flex-direction:column;gap:10px">
+      <div class="mp-sec">
+        <span class="mp-sec-label">Driver Callsign</span>
+        <div class="mp-row">
+          <input class="mp-input" id="mpName" maxlength="16" placeholder="Racer" autocomplete="off">
+          <button class="mp-btn" id="mpSaveName" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="mp-grid2">
+        <button class="mp-btn primary" id="mpQuickBtn" type="button">Quick Race</button>
+        <button class="mp-btn teal" id="mpRefreshBtn" type="button">Refresh Lobbies</button>
+      </div>
+
+      <div class="mp-sec">
+        <span class="mp-sec-label">Join By Room Code</span>
+        <div class="mp-row">
+          <input class="mp-input" id="mpJoinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.14em;font-family:monospace">
+          <button class="mp-btn teal" id="mpJoinBtn" type="button">Join</button>
+        </div>
+      </div>
+
+      <div class="mp-sec">
+        <span class="mp-sec-label">Create Room</span>
+        <input class="mp-input" id="mpRoomName" maxlength="24" placeholder="Canyon Showdown">
+        <div class="mp-grid2">
+          <select class="mp-select" id="mpCreateVis">
+            <option value="public">Public</option>
+            <option value="private">Private (Code)</option>
+            <option value="friends">Friends</option>
+          </select>
+          <select class="mp-select" id="mpCreateMode">
+            <option value="race">Race</option>
+            <option value="freeroam">Free-Roam</option>
+            <option value="custom">Custom</option>
+          </select>
+          <select class="mp-select" id="mpCreateTrack">
+            <option value="desert">Desert Canyon</option>
+            <option value="neon">Neon Run</option>
+          </select>
+          <select class="mp-select" id="mpCreateCap">
+            <option value="2">2 Players</option>
+            <option value="4">4 Players</option>
+            <option value="8" selected>8 Players</option>
+            <option value="12">12 Players</option>
+            <option value="16">16 Players</option>
+          </select>
+        </div>
+        <div class="mp-row">
+          <select class="mp-select" id="mpCreateLaps">
+            <option value="1" selected>1 Lap</option>
+            <option value="2">2 Laps</option>
+            <option value="3">3 Laps</option>
+            <option value="5">5 Laps</option>
+          </select>
+          <button class="mp-btn primary" id="mpCreateBtn" type="button">Create Room</button>
+        </div>
+      </div>
+
+      <div class="mp-sec">
+        <span class="mp-sec-label">Public Lobbies</span>
+        <div class="lobby-list" id="mpLobbyList"></div>
+      </div>
+    </div>
+
+    <!-- Active Room Lobby View -->
+    <div id="mpRoomView" style="display:none;flex-direction:column;gap:10px">
+      <div class="room-code-box">
+        <div>
+          <div class="mp-sec-label">Room Code</div>
+          <div class="room-code-val" id="mpRoomCode">------</div>
+        </div>
+        <button class="mp-btn teal" id="mpCopyBtn" type="button">Copy Invite</button>
+      </div>
+      <div class="qr-wrap">
+        <img id="mpQrImg" alt="Room Invite QR Code" width="88" height="88">
+        <div class="qr-help">
+          <b id="mpRoomTitle">Room</b>
+          <span id="mpRoomMeta">Desert · Race · 0/8</span>
+          <span>Scan QR or share link for one-click join.</span>
+        </div>
+      </div>
+      <div class="mp-sec" id="mpHostOpts" style="display:none">
+        <span class="mp-sec-label">Host Settings</span>
+        <div class="mp-grid2">
+          <select class="mp-select" id="mpHostTrack">
+            <option value="desert">Desert</option>
+            <option value="neon">Neon</option>
+          </select>
+          <select class="mp-select" id="mpHostMode">
+            <option value="race">Race</option>
+            <option value="freeroam">Free-Roam</option>
+            <option value="custom">Custom</option>
+          </select>
+          <select class="mp-select" id="mpHostCap">
+            <option value="2">Max 2</option>
+            <option value="4">Max 4</option>
+            <option value="8">Max 8</option>
+            <option value="12">Max 12</option>
+            <option value="16">Max 16</option>
+          </select>
+          <select class="mp-select" id="mpHostVis">
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+            <option value="friends">Friends</option>
+          </select>
+        </div>
+      </div>
+      <div class="mp-sec">
+        <span class="mp-sec-label" id="mpRosterLabel">Drivers (0)</span>
+        <div class="roster" id="mpRoster"></div>
+      </div>
+      <div class="mp-grid2">
+        <button class="mp-btn teal" id="mpReadyBtn" type="button">Ready</button>
+        <button class="mp-btn" id="mpSpecBtn" type="button">Spectate</button>
+      </div>
+      <button class="mp-btn primary" id="mpStartBtn" type="button" style="display:none">Start Race</button>
+      <button class="mp-btn danger" id="mpLeaveBtn" type="button">Leave Room</button>
     </div>
   </div>
 </div>
@@ -343,8 +694,46 @@ const CAR_COLS = [
   { hex: 0xe8ecf4, name: 'White',     trim: 0x2d3038 },
   { hex: 0x8b3fe0, name: 'Violet',    trim: 0x241c30 }
 ];
-const save = { best: 0, bestDist: 0, col: 0, auto: true, tilt: false, env: 0, mode: 'race', qual: 'auto', mute: false, ao: 1 };
-try { Object.assign(save, JSON.parse(localStorage.desertFury || localStorage.moonsalt || '{}')); } catch (e) {}
+const UPGRADE_MAX = 5;
+const UPGRADE_COSTS = [150, 300, 520, 820, 1200];
+function sanitizeUpgrades(raw) {
+  const lv = n => { const v = Number(n); return Number.isFinite(v) ? clamp(Math.floor(v), 0, UPGRADE_MAX) : 0; };
+  return { speed: lv(raw?.speed), nitro: lv(raw?.nitro), armor: lv(raw?.armor) };
+}
+function getUpgradeStats(upgrades) {
+  const u = sanitizeUpgrades(upgrades);
+  return {
+    topSpeed: 72 + u.speed * 3.4,
+    enginePower: 19.6 + u.speed * 1.15,
+    nitroAccel: 21 + u.nitro * 2.6,
+    nitroMaxSpeed: 86 + u.nitro * 4.2 + u.speed * 2.0,
+    nitroDrain: Math.max(0.18, 0.28 - u.nitro * 0.018),
+    nitroRegen: 0.08 + u.nitro * 0.014,
+    maxArmor: 100 + u.armor * 25,
+    damageResist: 1 - u.armor * 0.1
+  };
+}
+function getRaceReward(place, playerCount, isEndless, distMeters) {
+  if (isEndless) return Math.max(25, Math.floor((distMeters || 0) / 25));
+  const baseTable = [300, 200, 120, 75, 55, 45];
+  const base = place >= 1 && place <= baseTable.length ? baseTable[place - 1] : 40;
+  const lobbyBonus = playerCount > 1 ? Math.min(180, (playerCount - 1) * 22) : 0;
+  return base + lobbyBonus;
+}
+function sanitizeName(raw) {
+  return String(raw || '').replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 16) || 'Racer';
+}
+const save = {
+  best: 0, bestDist: 0, col: 0, auto: true, tilt: false, env: 0, mode: 'race', qual: 'auto', mute: false, ao: 1,
+  credits: 250, upgrades: { speed: 0, nitro: 0, armor: 0 }, playerName: 'Racer'
+};
+try {
+  const loaded = JSON.parse(localStorage.desertFury || localStorage.moonsalt || '{}');
+  Object.assign(save, loaded);
+  save.upgrades = sanitizeUpgrades(loaded.upgrades);
+  save.credits = Number.isFinite(Number(loaded.credits)) ? Math.max(0, Math.floor(Number(loaded.credits))) : 250;
+  save.playerName = sanitizeName(loaded.playerName);
+} catch (e) {}
 const store = () => { try { localStorage.desertFury = JSON.stringify(save); } catch (e) {} };
 
 // Renderer & Software WebGL guard
@@ -2061,22 +2450,25 @@ applyQualityPreset(save.qual);
 
 function reset() {
   tp.fill(0); tgm.attributes.position.needsUpdate = true;
-  done = 0; time = 0; maxSpdMph = 0; shake = 0;
-  // Position hero turquoise car centered-right behind armored truck on left for iconic vista!
+  done = 0; time = 0; maxSpdMph = 0; shake = 0; lastReward = 0;
+  const pStats = getUpgradeStats(save.upgrades);
   const startPos = [
-    { s: 0,  dx:  0.8, pow: 19.6, lane:  0.8 },
-    { s: 18, dx: -5.2, pow: 18.2, lane: -4.8 }, // War-truck lead-left (reference frame!)
-    { s: 11, dx:  6.4, pow: 19.1, lane:  5.2 }, // Rust buggy right
-    { s: 5,  dx: -7.5, pow: 19.5, lane: -2.0 }  // Enforcer muscle car
+    { s: 0,  dx:  0.8, pow: pStats.enginePower, lane:  0.8 },
+    { s: 18, dx: -5.2, pow: 18.2, lane: -4.8 },
+    { s: 11, dx:  6.4, pow: 19.1, lane:  5.2 },
+    { s: 5,  dx: -7.5, pow: 19.5, lane: -2.0 }
   ];
   cars.forEach((c, i) => {
     const sp = startPos[i], s = sp.s, x = cx(s) + sp.dx;
+    const isP = i === 0;
     Object.assign(c, {
       x, s, y: H(x, s), h: H(x, s), vx: 0, vs: 0, vy: 0, yaw: 0, n: 1,
       air: false, fin: 0, lane: sp.lane, steer: 0, pow: sp.pow, roll: 0, pitch: 0,
-      boost: false, tk: null, v: 0, v0: 0, lat: 0
+      boost: false, tk: null, v: 0, v0: 0, lat: 0,
+      armor: isP ? pStats.maxArmor : 100, maxArmor: isP ? pStats.maxArmor : 100
     });
     c.prev = [x, c.y, s, 0];
+    c.g.visible = true; c.sh.visible = true;
   });
   gates.forEach((g, i) => g.visible = save.mode === 'race' || i < gates.length);
   P.paint.color.setHex(CAR_COLS[save.col].hex);
@@ -2084,6 +2476,8 @@ function reset() {
   terrain(P.x, P.s);
 }
 
+let dmgFlashAmt = 0;
+let lastReward = 0;
 function hit(c, v) {
   const near = Math.abs(c.s - P.s) < 42;
   if (!near || v < 6) return;
@@ -2092,34 +2486,48 @@ function hit(c, v) {
     shake = Math.min(1, v / 36);
     beep(58, 0.24, 0.28, 'sawtooth');
     navigator.vibrate?.(35);
+    if (!MP.active && v > 8) {
+      const st = getUpgradeStats(save.upgrades);
+      P.armor = Math.max(0, (P.armor ?? st.maxArmor) - (v - 6) * 0.34 * st.damageResist);
+      dmgFlashAmt = 0.85;
+    }
   }
 }
 
-function stepCar(c, k, dt) {
+function stepCarCore(c, k, dt, stats, envObj, isEndlessWrap) {
   c.prev = [c.x, c.y, c.s, c.yaw];
   const fx = Math.sin(c.yaw), fs = Math.cos(c.yaw);
   let v = c.vx * fx + c.vs * fs, lat = c.vx * fs - c.vs * fx;
   const road = Math.abs(c.x - cx(c.s)) < 13.5;
+  const armorRatio = stats ? clamp((c.armor ?? stats.maxArmor) / Math.max(1, stats.maxArmor), 0.15, 1) : 1;
+  const dmgPenalty = armorRatio < 0.35 ? 0.88 : 1.0;
+  const topSpd = stats ? stats.topSpeed * dmgPenalty : 72;
+  const engPow = stats ? stats.enginePower * dmgPenalty : c.pow;
+  const nAccel = stats ? stats.nitroAccel : 21;
+  const nMax = stats ? stats.nitroMaxSpeed * dmgPenalty : 86;
+  const nDrain = stats ? stats.nitroDrain : 0.28;
+  const nRegen = stats ? stats.nitroRegen : 0.08;
+  const gripMul = envObj ? envObj.surfaceGrip : 1.0;
   c.boost = Boolean(k.n && c.n > 0.02);
-  c.n = clamp(c.n + dt * (c.boost ? -0.28 : 0.08), 0, 1);
+  c.n = clamp(c.n + dt * (c.boost ? -nDrain : nRegen), 0, 1);
   c.v0 = v;
   if (!c.air) {
-    let a = k.g ? c.pow * Math.max(0, 1 - Math.max(v, 0) / 72) : 0;
-    if (c.boost) a += 21 * Math.max(0, 1 - v / 86);
+    let a = k.g ? engPow * Math.max(0, 1 - Math.max(v, 0) / topSpd) : 0;
+    if (c.boost) a += nAccel * Math.max(0, 1 - v / nMax);
     if (k.b) a -= v > 1 ? 30 : v > -10 ? 9 : 0;
     a -= 0.0016 * v * Math.abs(v) + (Math.abs(v) > 0.5 ? Math.sign(v) * (road ? 0.5 : 3.0) : 0);
+    if (envObj) lat += envObj.windX * envObj.windStrength * 0.04 * dt;
     v += a * dt;
     if (!k.g && !k.b && Math.abs(v) < 0.3) v = 0;
-    lat *= Math.exp(-(road ? 6 : 3) * (Math.abs(k.steer) > 0.5 && v > 35 ? 0.55 : 1) * dt);
+    lat *= Math.exp(-(road ? 6 : 3) * gripMul * (Math.abs(k.steer) > 0.5 && v > 35 ? 0.55 : 1) * dt);
   }
   c.steer += (k.steer - c.steer) * Math.min(1, dt * 9);
   c.yaw = clamp(c.yaw + c.steer * 1.55 * clamp(v / 12, -1, 1) * (1 - 0.55 * Math.min(1, Math.abs(v) / 75)) * dt * (c.air ? 0.2 : 1), -2.4, 2.4);
   c.vx = fx * v + fs * lat;
   c.vs = fs * v - fx * lat;
   c.x += c.vx * dt;
-  c.s = Math.max(-20, c.s + c.vs * dt);
-  if (save.mode === 'endless' && c === P && c.s > LEN - 240) {
-    // Seamless endless wrap back near start while preserving speed/feel
+  c.s = Math.max(isEndlessWrap ? -20 : -25, c.s + c.vs * dt);
+  if (isEndlessWrap && c === P && c.s > LEN - 240) {
     const shift = LEN - 400;
     cars.forEach(q => { q.s -= shift; q.prev[2] -= shift; q.tk = null; });
     tp.fill(0); tgm.attributes.position.needsUpdate = true;
@@ -2128,42 +2536,43 @@ function stepCar(c, k, dt) {
   c.lat = lat; c.v = v;
   const d = c.x - cx(c.s);
   if (Math.abs(d) > 26) { c.x = cx(c.s) + Math.sign(d) * 26; c.vx *= 0.6; c.vs *= 0.99; }
-  const j = c.s / 20 | 0;
-  for (let n = j - 1; n <= j + 1; n++) for (const [x, s, r] of rocks[n] || []) {
-    const dx = c.x - x, ds = c.s - s, m = Math.hypot(dx, ds), min = r + 1.5;
-    if (m < min && c.y < H(x, s) + 1.6) {
-      c.x = x + dx / (m || 1) * min; c.s = s + ds / (m || 1) * min;
-      c.vx *= 0.6; c.vs *= 0.6; hit(c, v);
+  if (!MP.active) {
+    const j = c.s / 20 | 0;
+    for (let n = j - 1; n <= j + 1; n++) for (const [x, s, r] of rocks[n] || []) {
+      const dx = c.x - x, ds = c.s - s, m = Math.hypot(dx, ds), min = r + 1.5;
+      if (m < min && c.y < H(x, s) + 1.6) {
+        c.x = x + dx / (m || 1) * min; c.s = s + ds / (m || 1) * min;
+        c.vx *= 0.6; c.vs *= 0.6; hit(c, v);
+      }
     }
   }
   const h = H(c.x, c.s);
   c.vy -= 25 * dt; c.y += c.vy * dt;
   if (c.y <= h) {
-    if (c.air && c.vy < -7) hit(c, -c.vy * 3);
+    if (c.air && c.vy < -7 && !MP.active) hit(c, -c.vy * 3);
     c.vy = clamp((h - c.h) / dt, -20, 13); c.y = h;
   }
   c.air = c.y > h + 0.25; c.h = h;
 }
+function stepCar(c, k, dt) {
+  const stats = c === P ? getUpgradeStats(save.upgrades) : null;
+  stepCarCore(c, k, dt, stats, null, save.mode === 'endless');
+}
 
-// Distinct AI driver personalities per archetype
+// Distinct AI driver personalities per archetype (single-player only)
 function bot(c) {
   const v = c.v || 0, look = 14 + v * 0.42;
   let lane = c.lane;
-  // Avoid track boulders
   for (let n = c.s / 20 | 0, e = n + 3; n <= e; n++)
     for (const [x, s] of rocks[n] || [])
       if (s > c.s && Math.abs(x - cx(s) - lane) < 3.6)
         lane = x - cx(s) > 0 ? x - cx(s) - 5.2 : x - cx(s) + 5.2;
-  // Archetype-specific racing policy
   if (c.archetype === 'truck') {
-    // Heavy war-truck holds its intimidating left/center line and rarely brakes
     c.pow = 18.2 + clamp((P.s - c.s) * 0.014, -1.8, 3.2);
   } else if (c.archetype === 'buggy') {
-    // Agile interceptor darts around slower vehicles and uses frequent nitro bursts
     for (const q of cars) if (q !== c && q.s > c.s && q.s - c.s < 18 && Math.abs(q.x - c.x) < 3.4) lane += q.x - cx(q.s) > 0 ? -4.8 : 4.8;
     c.pow = 19.0 + clamp((P.s - c.s) * 0.016, -2.0, 3.0);
   } else {
-    // Heavy enforcer chases player slipstream then swings wide to overtake
     if (P.s > c.s && P.s - c.s < 28 && Math.abs(P.x - c.x) < 4) lane = (P.x - cx(P.s)) + ((c.s / 60 | 0) % 2 ? 4.4 : -4.4);
     c.pow = 19.2 + clamp((P.s - c.s) * 0.02, -1.8, 3.6);
   }
@@ -2177,7 +2586,22 @@ function bot(c) {
   };
 }
 
-// Inputs: Multitouch pointer-capture + Keyboard (WASD / Arrows / Space / P / Esc / M / R / Enter)
+// =====================================================================
+// Safe DOM helpers (zero innerHTML with untrusted data)
+// =====================================================================
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function isTypingTarget(t) {
+  return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
+}
+
+// =====================================================================
+// Inputs: Multitouch pointer-capture + Keyboard
+// =====================================================================
 const held = {}, keys = {};
 function clearInputs() {
   for (const k in held) held[k] = false;
@@ -2192,21 +2616,697 @@ for (const id of 'LRNBG') {
 }
 
 addEventListener('keydown', e => {
+  if (isTypingTarget(e.target)) return;
   const k = e.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   keys[k] = true;
+  if (modalOpen()) {
+    if (k === 'escape') { closeGarage(); closeMP(); }
+    return;
+  }
   if (state === 'title' && (k === 'enter' || k === ' ')) { startGame(); return; }
   if (k === 'p' || k === 'escape') {
     if (state === 'playing' || state === 'count') pauseGame();
     else if (state === 'paused') resumeGame();
   } else if (k === 'm') toggleMute();
-  else if (k === 'r' && (state === 'playing' || state === 'paused' || state === 'gameover')) restartGame();
+  else if (k === 'r' && !MP.active && (state === 'playing' || state === 'paused' || state === 'gameover')) restartGame();
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 addEventListener('blur', clearInputs);
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearInputs(); });
 addEventListener('deviceorientation', e => { tiltX = clamp((e.gamma || 0) / 25, -1, 1); });
-['contextmenu', 'gesturestart'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
+['contextmenu', 'gesturestart'].forEach(n => document.addEventListener(n, e => { if (!isTypingTarget(e.target)) e.preventDefault(); }, { passive: false }));
+
+function modalOpen() {
+  return $('garageModal').classList.contains('open') || $('mpModal').classList.contains('open');
+}
+
+// =====================================================================
+// Garage Upgrades & Credits UI
+// =====================================================================
+const UPG_META = [
+  { key: 'speed', name: 'Top Speed', desc: st => `${Math.round(st.topSpeed * 2.237)} mph max · ${st.enginePower.toFixed(1)} accel` },
+  { key: 'nitro', name: 'Nitro Boost', desc: st => `+${Math.round(st.nitroAccel)} surge · ${Math.round(st.nitroMaxSpeed * 2.237)} mph peak` },
+  { key: 'armor', name: 'Armor', desc: st => `${st.maxArmor} hp · ${Math.round((1 - st.damageResist) * 100)}% impact resist` }
+];
+function renderGarage() {
+  $('garCredits').textContent = `${save.credits} cr`;
+  $('titleCreds').textContent = `${save.credits}cr`;
+  const list = $('upgList');
+  list.textContent = '';
+  const st = getUpgradeStats(save.upgrades);
+  for (const m of UPG_META) {
+    const lv = save.upgrades[m.key] || 0;
+    const maxed = lv >= UPGRADE_MAX;
+    const cost = maxed ? 0 : UPGRADE_COSTS[lv];
+    const row = el('div', 'upg-row');
+    const top = el('div', 'upg-top');
+    const info = el('div');
+    info.appendChild(el('div', 'upg-name', `${m.name}  Lv ${lv}/${UPGRADE_MAX}`));
+    info.appendChild(el('div', 'upg-sub', m.desc(st)));
+    const btn = el('button', 'upg-btn', maxed ? 'Maxed' : `Buy ${cost} cr`);
+    btn.type = 'button';
+    btn.disabled = maxed || save.credits < cost;
+    btn.onclick = () => buyUpgrade(m.key);
+    top.appendChild(info);
+    top.appendChild(btn);
+    const pips = el('div', 'upg-pips');
+    for (let i = 0; i < UPGRADE_MAX; i++) pips.appendChild(el('div', i < lv ? 'upg-pip on' : 'upg-pip'));
+    row.appendChild(top);
+    row.appendChild(pips);
+    list.appendChild(row);
+  }
+}
+function buyUpgrade(key) {
+  const lv = save.upgrades[key] || 0;
+  if (lv >= UPGRADE_MAX) return;
+  const cost = UPGRADE_COSTS[lv];
+  if (save.credits < cost) return;
+  save.credits -= cost;
+  save.upgrades[key] = lv + 1;
+  store();
+  beep(740, 0.14, 0.14, 'triangle');
+  renderGarage();
+  if (MP.ws && MP.ws.readyState === 1) mpSendAuth();
+}
+function openGarage() {
+  clearInputs();
+  renderGarage();
+  $('garageModal').classList.add('open');
+}
+function closeGarage() {
+  $('garageModal').classList.remove('open');
+  updateLabels();
+}
+$('btnGarage').onclick = e => { e.currentTarget.blur(); openGarage(); };
+$('modalGarage').onclick = e => { e.currentTarget.blur(); openGarage(); };
+$('garageClose').onclick = $('garageDone').onclick = closeGarage;
+
+// =====================================================================
+// Complete Authoritative WebSocket Multiplayer Client
+// =====================================================================
+const MP = {
+  ws: null,
+  token: null, // Strictly kept in JS memory (never persisted in localStorage)
+  id: null,
+  connected: false,
+  online: 0,
+  pingMs: 0,
+  jitterMs: 0,
+  clockOffset: 0,
+  active: false, // True when currently in an MP countdown/race/finish
+  room: null,
+  env: { seed: 1, windX: 1, windZ: 0, windStrength: 5, sandstorm: 0, timeOfDay: 0.16, surfaceGrip: 1 },
+  remoteCars: new Map(), // playerId -> { meshObj, buf: [{t, arr}], x,y,s,vx,vs,vy,yaw,steer,v,n,boost,air,armor,maxArmor,cp,lap,fin,susp,drift,name,col }
+  tagEls: new Map(),
+  seq: 0,
+  unacked: [],
+  lastInputSent: 0,
+  predErrX: 0,
+  predErrS: 0,
+  lastRaceTime: 0,
+  specIdx: 0,
+  reconnTimer: null,
+  reconnDelay: 600,
+  intentionalClose: false,
+  pendingJoinCode: new URLSearchParams(location.search).get('room') || '',
+  lastResults: null,
+  rewardClaimed: false,
+  pingTimer: null,
+  lastPingSent: 0,
+};
+
+function mpShowErr(msg) {
+  const box = $('mpErr');
+  if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
+  box.textContent = String(msg);
+  box.style.display = 'block';
+}
+function mpToast(msg) {
+  const t = $('mpToast');
+  if (!msg) { t.style.display = 'none'; return; }
+  t.textContent = msg;
+  t.style.display = 'block';
+}
+function mpWsUrl() {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const q = MP.token ? `?token=${encodeURIComponent(MP.token)}` : '';
+  return `${proto}//${location.host}/ws${q}`;
+}
+function mpSend(obj) {
+  if (MP.ws && MP.ws.readyState === 1) {
+    try { MP.ws.send(JSON.stringify(obj)); } catch (e) {}
+  }
+}
+function mpSendAuth() {
+  mpSend({
+    type: 'auth',
+    name: save.playerName,
+    col: save.col,
+    archetype: 'player',
+    upgrades: save.upgrades
+  });
+}
+function mpUpdateConnUI() {
+  const cb = $('mpConnBadge'), ob = $('mpOnlineBadge'), pb = $('mpPingBadge');
+  cb.textContent = MP.connected ? 'Connected' : 'Connecting…';
+  cb.className = 'mp-badge ' + (MP.connected ? 'good' : 'fair');
+  ob.textContent = `${MP.online} Online`;
+  $('titleOnline').textContent = MP.online > 0 ? `(${MP.online})` : '';
+  if (MP.pingMs > 0) {
+    const q = MP.pingMs < 75 ? 'good' : MP.pingMs < 150 ? 'fair' : 'poor';
+    pb.textContent = `${Math.round(MP.pingMs)} ms`;
+    pb.className = 'mp-badge ' + q;
+  } else {
+    pb.textContent = '-- ms';
+    pb.className = 'mp-badge';
+  }
+  const pill = $('mpPill');
+  if (MP.active && MP.room) {
+    pill.style.display = 'flex';
+    const qTxt = !MP.connected ? 'OFFLINE' : MP.pingMs < 75 ? 'GOOD' : MP.pingMs < 150 ? 'FAIR' : 'POOR';
+    pill.textContent = `${MP.room.code} · ${MP.pingMs ? Math.round(MP.pingMs) + 'ms ' : ''}${qTxt}`;
+  } else {
+    pill.style.display = 'none';
+  }
+}
+
+function mpDisposeRemoteCars() {
+  for (const rc of MP.remoteCars.values()) {
+    sc.remove(rc.mesh.g);
+    sc.remove(rc.mesh.sh);
+  }
+  MP.remoteCars.clear();
+  for (const tag of MP.tagEls.values()) tag.remove();
+  MP.tagEls.clear();
+  $('mpTags').style.display = 'none';
+}
+
+function mpEnsureRemoteCar(pInfo) {
+  let rc = MP.remoteCars.get(pInfo.id);
+  const hex = (CAR_COLS[pInfo.col] || CAR_COLS[0]).hex;
+  if (!rc) {
+    const meshObj = buildCar(hex, pInfo.archetype || 'muscle');
+    rc = {
+      id: pInfo.id,
+      name: pInfo.name,
+      col: pInfo.col,
+      mesh: meshObj,
+      buf: [],
+      x: 0, y: 0, s: 0, vx: 0, vs: 0, vy: 0, yaw: 0, steer: 0, v: 0, n: 1,
+      boost: false, air: false, armor: 100, maxArmor: 100, cp: 0, lap: 1, fin: 0,
+      susp: 0, drift: 0, pitch: 0, roll: 0, v0: 0
+    };
+    MP.remoteCars.set(pInfo.id, rc);
+    const tag = el('div', 'mp-tag', pInfo.name);
+    $('mpTags').appendChild(tag);
+    MP.tagEls.set(pInfo.id, tag);
+  } else {
+    rc.name = pInfo.name;
+    rc.mesh.paint.color.setHex(hex);
+    const tag = MP.tagEls.get(pInfo.id);
+    if (tag) tag.textContent = pInfo.name;
+  }
+  return rc;
+}
+
+function mpSyncRoomCars() {
+  if (!MP.room) return;
+  const activeIds = new Set();
+  for (const p of MP.room.players) {
+    if (p.id === MP.id || p.spectator) continue;
+    activeIds.add(p.id);
+    mpEnsureRemoteCar(p);
+  }
+  for (const [id, rc] of MP.remoteCars.entries()) {
+    if (!activeIds.has(id)) {
+      sc.remove(rc.mesh.g);
+      sc.remove(rc.mesh.sh);
+      MP.remoteCars.delete(id);
+      const t = MP.tagEls.get(id);
+      if (t) { t.remove(); MP.tagEls.delete(id); }
+    }
+  }
+}
+
+function mpApplyMoodForRoom(room) {
+  const wantNeon = room.track === 'neon' ? 1 : 0;
+  if (U.uNeon.value !== wantNeon) {
+    U.uNeon.value = wantNeon;
+    applyMood();
+  }
+}
+
+function mpIsMeSpectator() {
+  if (!MP.room) return false;
+  const me = MP.room.players.find(p => p.id === MP.id);
+  return Boolean(me && me.spectator);
+}
+
+function mpRenderLobbies(lobbies) {
+  const box = $('mpLobbyList');
+  box.textContent = '';
+  if (!lobbies || !lobbies.length) {
+    box.appendChild(el('div', 'lobby-sub', 'No open public lobbies yet. Create one or hit Quick Race.'));
+    return;
+  }
+  for (const l of lobbies) {
+    const item = el('div', 'lobby-item');
+    const info = el('div', 'lobby-info');
+    info.appendChild(el('div', 'lobby-name', l.name));
+    info.appendChild(el('div', 'lobby-sub', `${l.code} · ${l.track.toUpperCase()} · ${l.mode.toUpperCase()} · ${l.players}/${l.maxPlayers} · ${l.phase}`));
+    const btn = el('button', 'mp-btn teal', l.phase === 'racing' && l.mode !== 'freeroam' ? 'Watch' : 'Join');
+    btn.type = 'button';
+    btn.onclick = () => { mpShowErr(''); mpSend({ type: 'join_room', code: l.code, spectate: l.phase === 'racing' && l.mode !== 'freeroam' }); };
+    item.appendChild(info);
+    item.appendChild(btn);
+    box.appendChild(item);
+  }
+}
+
+function mpRenderRoomUI() {
+  const hub = $('mpHubView'), rv = $('mpRoomView');
+  if (!MP.room) {
+    hub.style.display = 'flex';
+    rv.style.display = 'none';
+    return;
+  }
+  hub.style.display = 'none';
+  rv.style.display = 'flex';
+  const r = MP.room;
+  const isHost = r.hostId === MP.id;
+  const me = r.players.find(p => p.id === MP.id);
+  $('mpRoomCode').textContent = r.code;
+  $('mpRoomTitle').textContent = r.name;
+  const racers = r.players.filter(p => !p.spectator).length;
+  $('mpRoomMeta').textContent = `${r.track.toUpperCase()} · ${r.mode.toUpperCase()} · ${racers}/${r.maxPlayers} · ${r.laps}L · ${r.visibility.toUpperCase()}`;
+  const qrImg = $('mpQrImg');
+  const wantQr = `/api/qr?room=${encodeURIComponent(r.code)}`;
+  if (!qrImg.dataset.code || qrImg.dataset.code !== r.code) {
+    qrImg.dataset.code = r.code;
+    qrImg.src = wantQr;
+  }
+  $('mpHostOpts').style.display = isHost && r.phase === 'lobby' ? 'flex' : 'none';
+  if (isHost) {
+    $('mpHostTrack').value = r.track;
+    $('mpHostMode').value = r.mode;
+    $('mpHostCap').value = String(r.maxPlayers);
+    $('mpHostVis').value = r.visibility;
+  }
+  $('mpRosterLabel').textContent = `Drivers (${r.players.length})`;
+  const roster = $('mpRoster');
+  roster.textContent = '';
+  for (const p of r.players) {
+    const row = el('div', 'roster-row');
+    const left = el('div', 'roster-left');
+    const dot = el('span', 'car-dot');
+    dot.style.background = '#' + ((CAR_COLS[p.col] || CAR_COLS[0]).hex).toString(16).padStart(6, '0');
+    left.appendChild(dot);
+    left.appendChild(el('span', '', p.name + (p.id === MP.id ? ' (You)' : '')));
+    const tags = el('div', 'roster-tags');
+    if (p.isHost) tags.appendChild(el('span', 'rtag host', 'HOST'));
+    if (p.spectator) tags.appendChild(el('span', 'rtag spec', 'SPEC'));
+    else if (p.ready) tags.appendChild(el('span', 'rtag rdy', 'READY'));
+    if (!p.connected) tags.appendChild(el('span', 'rtag off', 'RECONN'));
+    if (p.pingMs > 0) tags.appendChild(el('span', 'rtag', `${p.pingMs}ms`));
+    row.appendChild(left);
+    row.appendChild(tags);
+    roster.appendChild(row);
+  }
+  $('mpReadyBtn').textContent = me && me.ready ? 'Unready' : 'Ready';
+  $('mpReadyBtn').disabled = r.phase !== 'lobby' || Boolean(me && me.spectator);
+  $('mpSpecBtn').textContent = me && me.spectator ? 'Drive' : 'Spectate';
+  $('mpSpecBtn').disabled = r.phase !== 'lobby';
+  $('mpStartBtn').style.display = isHost && (r.phase === 'lobby' || r.phase === 'finished') ? 'block' : 'none';
+  $('mpStartBtn').textContent = r.phase === 'finished' ? 'Start Rematch' : 'Start Race';
+}
+
+function mpEnterRace(room) {
+  MP.active = true;
+  MP.seq = 0;
+  MP.unacked = [];
+  MP.predErrX = 0;
+  MP.predErrS = 0;
+  MP.rewardClaimed = false;
+  mpApplyMoodForRoom(room);
+  mpSyncRoomCars();
+  // Hide single-player bots during multiplayer
+  for (let i = 1; i < cars.length; i++) { cars[i].g.visible = false; cars[i].sh.visible = false; }
+  const spec = mpIsMeSpectator();
+  P.g.visible = !spec;
+  P.sh.visible = !spec;
+  P.paint.color.setHex(CAR_COLS[save.col].hex);
+  const pStats = getUpgradeStats(save.upgrades);
+  P.armor = pStats.maxArmor; P.maxArmor = pStats.maxArmor;
+  P.n = 1; P.vx = 0; P.vs = 0; P.vy = 0; P.yaw = 0; P.steer = 0; P.fin = 0;
+  const idx = Math.max(0, room.players.filter(p => !p.spectator).findIndex(p => p.id === MP.id));
+  const row = Math.floor(idx / 4), laneIdx = idx % 4;
+  const laneOffsets = [-5.4, -1.8, 1.8, 5.4];
+  P.s = Math.max(-8, -row * 8); P.x = cx(P.s) + laneOffsets[laneIdx]; P.y = P.h = H(P.x, P.s);
+  P.prev = [P.x, P.y, P.s, 0];
+  time = 0; maxSpdMph = 0; shake = 0; tp.fill(0); tgm.attributes.position.needsUpdate = true;
+  $('mpModal').classList.remove('open');
+  $('garageModal').classList.remove('open');
+  $('mpTags').style.display = 'block';
+  $('mpBoard').style.display = 'flex';
+  $('mpSpecBar').style.display = spec ? 'flex' : 'none';
+  setBodyState('playing');
+  audio();
+  clearInputs();
+  R.domElement.focus();
+}
+
+function mpExitToTitle() {
+  MP.active = false;
+  mpDisposeRemoteCars();
+  $('mpTags').style.display = 'none';
+  $('mpBoard').style.display = 'none';
+  $('mpPill').style.display = 'none';
+  $('mpSpecBar').style.display = 'none';
+  $('mpResultsBox').style.display = 'none';
+  applyMood();
+  returnTitle();
+}
+
+function mpHandleMessage(raw) {
+  let msg;
+  try { msg = JSON.parse(raw); } catch (e) { return; }
+  if (!msg || typeof msg !== 'object') return;
+  const now = performance.now();
+
+  if (msg.type === 'welcome') {
+    MP.id = msg.id;
+    MP.token = msg.token;
+    MP.online = msg.online || 0;
+    MP.connected = true;
+    MP.reconnDelay = 600;
+    mpToast('');
+    mpUpdateConnUI();
+    if (MP.pendingJoinCode) {
+      const code = MP.pendingJoinCode.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      MP.pendingJoinCode = '';
+      if (code.length === 6) {
+        openMP();
+        mpSend({ type: 'join_room', code });
+      }
+    }
+    return;
+  }
+
+  if (msg.type === 'pong') {
+    const rtt = Math.max(1, now - MP.lastPingSent);
+    const diff = Math.abs(rtt - MP.pingMs);
+    MP.jitterMs = MP.jitterMs * 0.8 + diff * 0.2;
+    MP.pingMs = MP.pingMs ? MP.pingMs * 0.7 + rtt * 0.3 : rtt;
+    if (msg.serverTime) MP.clockOffset = msg.serverTime - (Date.now() - rtt * 0.5);
+    if (msg.online !== undefined) MP.online = msg.online;
+    mpSend({ type: 'rtt_report', rtt: Math.round(rtt) });
+    mpUpdateConnUI();
+    return;
+  }
+
+  if (msg.type === 'error') {
+    mpShowErr(msg.message || 'Multiplayer error.');
+    return;
+  }
+
+  if (msg.type === 'lobbies') {
+    MP.online = msg.online || MP.online;
+    mpUpdateConnUI();
+    mpRenderLobbies(msg.lobbies || []);
+    return;
+  }
+
+  if (msg.type === 'left_room') {
+    MP.room = null;
+    MP.online = msg.online || MP.online;
+    if (MP.active) mpExitToTitle();
+    mpDisposeRemoteCars();
+    mpRenderRoomUI();
+    mpUpdateConnUI();
+    mpSend({ type: 'list_lobbies' });
+    return;
+  }
+
+  if (msg.type === 'room_state') {
+    const prevPhase = MP.room ? MP.room.phase : 'lobby';
+    MP.room = msg;
+    if (msg.env) MP.env = msg.env;
+    mpShowErr('');
+    mpSyncRoomCars();
+    mpRenderRoomUI();
+    mpUpdateConnUI();
+    if (msg.phase === 'countdown' && prevPhase !== 'countdown') {
+      mpEnterRace(msg);
+      state = 'count';
+      count = Math.max(0.1, (msg.countdownEnd || msg.serverTime + 3000) - msg.serverTime) / 1000;
+      $('msg').textContent = '3';
+      $('submsg').textContent = `${msg.code} · GET READY`;
+    } else if (msg.phase === 'racing' && (!MP.active || prevPhase === 'lobby' || prevPhase === 'finished')) {
+      mpEnterRace(msg);
+      state = 'playing';
+      $('msg').textContent = msg.mode === 'freeroam' ? 'FREE-ROAM' : 'GO!';
+      $('submsg').textContent = '';
+      setTimeout(() => { if (MP.active && ($('msg').textContent === 'GO!' || $('msg').textContent === 'FREE-ROAM')) $('msg').textContent = ''; }, 900);
+    } else if (msg.phase === 'racing' && prevPhase === 'countdown') {
+      state = 'playing';
+      beep(880, 0.35, 0.2);
+      $('msg').textContent = 'GO!';
+      $('submsg').textContent = '';
+      setTimeout(() => { if (MP.active && $('msg').textContent === 'GO!') $('msg').textContent = ''; }, 600);
+    }
+    return;
+  }
+
+  if (msg.type === 'countdown') {
+    const rem = Math.max(0.1, (msg.startAt - msg.serverTime) / 1000);
+    count = rem;
+    state = 'count';
+    $('msg').textContent = String(Math.ceil(rem));
+    return;
+  }
+
+  if (msg.type === 'snapshot' && MP.active) {
+    if (msg.env) MP.env = msg.env;
+    if (Number.isFinite(msg.rt)) MP.lastRaceTime = msg.rt;
+    const ack = Number(msg.ack) || 0;
+    const list = msg.cars || [];
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      const cid = a[0];
+      if (cid === MP.id && !mpIsMeSpectator()) {
+        // Server reconciliation + smooth error correction
+        const sx = a[1], ss = a[2], sy = a[3], svx = a[4], svs = a[5], svy = a[6];
+        const syaw = a[7], ssteer = a[8], sv = a[9], sn = a[10], sboost = !!a[11], sair = !!a[12];
+        const sarm = a[13], smax = a[14], scp = a[15], slap = a[16], sfin = a[17], sflash = a[21];
+        const visX = P.x, visS = P.s;
+        P.x = sx; P.s = ss; P.y = sy; P.h = H(sx, ss);
+        P.vx = svx; P.vs = svs; P.vy = svy; P.yaw = syaw; P.steer = ssteer;
+        P.v = sv; P.n = sn; P.boost = sboost; P.air = sair;
+        P.armor = sarm; P.maxArmor = smax; P.cp = scp; P.lap = slap; P.fin = sfin;
+        if (sflash) dmgFlashAmt = Math.max(dmgFlashAmt, 0.7);
+        // Drop acknowledged inputs and replay unacked inputs for zero-lag prediction
+        MP.unacked = MP.unacked.filter(inp => inp.seq > ack);
+        const stats = getUpgradeStats(save.upgrades);
+        for (let k = 0; k < MP.unacked.length; k++) {
+          stepCarCore(P, MP.unacked[k], 1 / 60, stats, MP.env, false);
+        }
+        const ex = visX - P.x, es = visS - P.s;
+        if (Math.hypot(ex, es) < 8) {
+          MP.predErrX = ex;
+          MP.predErrS = es;
+        } else {
+          MP.predErrX = 0;
+          MP.predErrS = 0;
+        }
+      } else {
+        const rc = MP.remoteCars.get(cid);
+        if (rc) {
+          rc.buf.push({ t: msg.t || Date.now(), a });
+          if (rc.buf.length > 24) rc.buf.shift();
+          rc.cp = a[15]; rc.lap = a[16]; rc.fin = a[17];
+        }
+      }
+    }
+    return;
+  }
+
+  if (msg.type === 'collision' && MP.active) {
+    const evs = msg.events || [];
+    for (const ev of evs) {
+      if (Math.abs(ev.s - P.s) < 60) {
+        for (let i = 0; i < 10; i++) glow.add(ev.x, ev.y, -ev.s, rnd(-9, 9), rnd(2, 10), rnd(-9, 9), 1, 0.72, 0.22, 0.36, 0.44);
+      }
+      if (ev.aId === MP.id || ev.bId === MP.id) {
+        shake = Math.min(1, ev.intensity / 32);
+        dmgFlashAmt = Math.max(dmgFlashAmt, 0.75);
+        beep(64, 0.22, 0.24, 'sawtooth');
+        navigator.vibrate?.(30);
+      }
+    }
+    return;
+  }
+
+  if (msg.type === 'player_finish' && MP.active) {
+    if (msg.id === MP.id && !MP.rewardClaimed) {
+      MP.rewardClaimed = true;
+      const rw = Number(msg.reward) || 0;
+      if (rw > 0) { save.credits += rw; store(); }
+      lastReward = rw;
+      beep(msg.place === 1 ? 660 : 330, 0.45, 0.22, 'triangle');
+      $('msg').textContent = msg.place === 1 ? 'VICTORY!' : `${msg.place}${['st','nd','rd'][msg.place-1]||'th'}!`;
+      $('submsg').textContent = `+${rw} CREDITS`;
+    }
+    return;
+  }
+
+  if (msg.type === 'finish' && MP.active) {
+    state = 'gameover';
+    MP.lastResults = msg.results || [];
+    const myRes = MP.lastResults.find(r => r.id === MP.id);
+    if (myRes && !MP.rewardClaimed) {
+      MP.rewardClaimed = true;
+      const rw = Number(myRes.reward) || 0;
+      if (rw > 0) { save.credits += rw; store(); }
+      lastReward = rw;
+    }
+    const placeNum = myRes ? myRes.place : 1;
+    const pSuf = placeNum === 1 ? 'st' : placeNum === 2 ? 'nd' : placeNum === 3 ? 'rd' : 'th';
+    openModal(placeNum === 1 ? 'Victory!' : `${placeNum}${pSuf} Place`, 'Rematch', false,
+      ['Time', (myRes ? myRes.time : MP.lastRaceTime).toFixed(2) + 's'],
+      ['Place', `${placeNum}${pSuf}`],
+      ['Top Speed', Math.round(maxSpdMph) + ' mph'],
+      ['Credits', `+${lastReward} cr`]
+    );
+    const rb = $('mpResultsBox');
+    rb.textContent = '';
+    rb.style.display = 'flex';
+    for (const r of MP.lastResults) {
+      const row = el('div', r.id === MP.id ? 'mp-res-row me' : 'mp-res-row');
+      row.appendChild(el('span', '', `${r.place}. ${r.name}`));
+      row.appendChild(el('span', '', `${Number(r.time).toFixed(2)}s  +${r.reward}cr`));
+      rb.appendChild(row);
+    }
+    $('modalRestart').textContent = 'Lobby';
+    setBodyState('gameover');
+    updateLabels();
+  }
+}
+
+function mpConnect() {
+  if (MP.ws && (MP.ws.readyState === 0 || MP.ws.readyState === 1)) return;
+  MP.intentionalClose = false;
+  try {
+    const ws = new WebSocket(mpWsUrl());
+    MP.ws = ws;
+    ws.onopen = () => {
+      MP.connected = true;
+      mpSendAuth();
+      mpSend({ type: 'list_lobbies' });
+      mpUpdateConnUI();
+      if (MP.pingTimer) clearInterval(MP.pingTimer);
+      MP.pingTimer = setInterval(() => {
+        if (MP.ws && MP.ws.readyState === 1) {
+          MP.lastPingSent = performance.now();
+          mpSend({ type: 'ping', t: Date.now() });
+        }
+      }, 2000);
+    };
+    ws.onmessage = e => mpHandleMessage(e.data);
+    ws.onclose = () => {
+      MP.connected = false;
+      mpUpdateConnUI();
+      if (MP.pingTimer) { clearInterval(MP.pingTimer); MP.pingTimer = null; }
+      if (!MP.intentionalClose) {
+        if (MP.active) mpToast('Connection lost — reconnecting…');
+        clearTimeout(MP.reconnTimer);
+        MP.reconnTimer = setTimeout(mpConnect, MP.reconnDelay);
+        MP.reconnDelay = Math.min(8000, MP.reconnDelay * 1.6);
+      }
+    };
+    ws.onerror = () => {};
+  } catch (e) {}
+}
+
+addEventListener('online', () => { MP.reconnDelay = 500; mpConnect(); });
+addEventListener('offline', () => { MP.connected = false; mpUpdateConnUI(); if (MP.active) mpToast('Offline — waiting for network…'); });
+
+function openMP() {
+  clearInputs();
+  $('mpName').value = save.playerName;
+  mpShowErr('');
+  $('mpModal').classList.add('open');
+  mpConnect();
+  if (MP.ws && MP.ws.readyState === 1) mpSend({ type: 'list_lobbies' });
+  mpRenderRoomUI();
+  mpUpdateConnUI();
+}
+function closeMP() {
+  $('mpModal').classList.remove('open');
+}
+$('btnMP').onclick = e => { e.currentTarget.blur(); openMP(); };
+$('mpClose').onclick = closeMP;
+$('mpSaveName').onclick = () => {
+  save.playerName = sanitizeName($('mpName').value);
+  $('mpName').value = save.playerName;
+  store();
+  mpSendAuth();
+};
+$('mpRefreshBtn').onclick = () => mpSend({ type: 'list_lobbies' });
+$('mpQuickBtn').onclick = () => {
+  mpShowErr('');
+  save.playerName = sanitizeName($('mpName').value); store(); mpSendAuth();
+  mpSend({ type: 'quick_race', track: U.uNeon.value ? 'neon' : 'desert' });
+};
+$('mpJoinBtn').onclick = () => {
+  const code = $('mpJoinCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 6) { mpShowErr('Enter a 6-character room code.'); return; }
+  mpShowErr('');
+  mpSend({ type: 'join_room', code });
+};
+$('mpCreateBtn').onclick = () => {
+  mpShowErr('');
+  save.playerName = sanitizeName($('mpName').value); store(); mpSendAuth();
+  mpSend({
+    type: 'create_room',
+    name: $('mpRoomName').value,
+    visibility: $('mpCreateVis').value,
+    mode: $('mpCreateMode').value,
+    track: $('mpCreateTrack').value,
+    maxPlayers: Number($('mpCreateCap').value),
+    laps: Number($('mpCreateLaps').value)
+  });
+};
+$('mpCopyBtn').onclick = async () => {
+  if (!MP.room) return;
+  const link = `${location.origin}/?room=${encodeURIComponent(MP.room.code)}`;
+  try { await navigator.clipboard.writeText(link); $('mpCopyBtn').textContent = 'Copied!'; }
+  catch (e) { $('mpCopyBtn').textContent = MP.room.code; }
+  setTimeout(() => { $('mpCopyBtn').textContent = 'Copy Invite'; }, 1400);
+};
+['mpHostTrack', 'mpHostMode', 'mpHostCap', 'mpHostVis'].forEach(id => {
+  $(id).onchange = () => mpSend({
+    type: 'update_room',
+    track: $('mpHostTrack').value,
+    mode: $('mpHostMode').value,
+    maxPlayers: Number($('mpHostCap').value),
+    visibility: $('mpHostVis').value
+  });
+});
+$('mpReadyBtn').onclick = () => {
+  if (!MP.room) return;
+  const me = MP.room.players.find(p => p.id === MP.id);
+  mpSend({ type: 'ready', ready: !(me && me.ready) });
+};
+$('mpSpecBtn').onclick = () => {
+  if (!MP.room) return;
+  const me = MP.room.players.find(p => p.id === MP.id);
+  mpSend({ type: 'spectate', spectator: !(me && me.spectator) });
+};
+$('mpStartBtn').onclick = () => mpSend({ type: 'start_race' });
+$('mpLeaveBtn').onclick = () => mpSend({ type: 'leave_room' });
+$('specPrev').onclick = () => { const n = MP.remoteCars.size; if (n) MP.specIdx = (MP.specIdx - 1 + n) % n; };
+$('specNext').onclick = () => { const n = MP.remoteCars.size; if (n) MP.specIdx = (MP.specIdx + 1) % n; };
 
 // UI labels & buttons
 function updateLabels() {
@@ -2220,12 +3320,13 @@ function updateLabels() {
   $('optTilt').textContent = 'Tilt: ' + (save.tilt ? 'On' : 'Off');
   $('mAO').textContent = 'AO: ' + (save.ao ? 'On' : 'Off');
   $('mMute').textContent = 'Audio: ' + (save.mute ? 'Off' : 'On');
+  $('titleCreds').textContent = `${save.credits}cr`;
   $('muteIcon').innerHTML = save.mute
     ? '<path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
     : '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
   $('bestLine').textContent = save.mode === 'race'
-    ? (save.best ? `Best Time: ${save.best.toFixed(2)}s · 3 Rivals · 7 Gates` : 'Golden Canyon Sunset · 3 Rivals · 7 Gates')
-    : (save.bestDist ? `Best Run: ${Math.round(save.bestDist)}m · Endless Canyon` : 'Endless Canyon Rally · Drive Far & Fast');
+    ? (save.best ? `Best Time: ${save.best.toFixed(2)}s · ${save.credits} cr · 7 Gates` : `Golden Canyon Sunset · ${save.credits} cr`)
+    : (save.bestDist ? `Best Run: ${Math.round(save.bestDist)}m · ${save.credits} cr` : `Endless Canyon Rally · ${save.credits} cr`);
 }
 updateLabels();
 
@@ -2245,7 +3346,7 @@ function cycleQual() {
 
 $('optEnv').onclick = $('mEnv').onclick = toggleEnv;
 $('optMode').onclick = () => { save.mode = save.mode === 'race' ? 'endless' : 'race'; store(); updateLabels(); };
-$('optCol').onclick = () => { save.col = (save.col + 1) % CAR_COLS.length; P.paint.color.setHex(CAR_COLS[save.col].hex); store(); updateLabels(); };
+$('optCol').onclick = () => { save.col = (save.col + 1) % CAR_COLS.length; P.paint.color.setHex(CAR_COLS[save.col].hex); store(); updateLabels(); if (MP.connected) mpSendAuth(); };
 $('optQual').onclick = $('mQual').onclick = cycleQual;
 $('optAuto').onclick = () => { save.auto = !save.auto; store(); updateLabels(); };
 $('optTilt').onclick = async () => {
@@ -2264,12 +3365,16 @@ function openModal(title, primaryLabel, showOpts, s1, s2, s3, s4) {
   $('stat2Label').textContent = s2[0]; $('stat2Val').textContent = s2[1];
   $('stat3Label').textContent = s3[0]; $('stat3Val').textContent = s3[1];
   $('stat4Label').textContent = s4[0]; $('stat4Val').textContent = s4[1];
+  $('modalRestart').textContent = MP.active ? 'Lobby' : 'Restart';
 }
 
 function startGame() {
+  if (MP.active) { mpSend({ type: 'leave_room' }); return; }
   audio();
   clearInputs();
+  $('mpResultsBox').style.display = 'none';
   reset();
+  totalDist = 0;
   state = 'count';
   count = 2.99;
   setBodyState('playing');
@@ -2278,6 +3383,7 @@ function startGame() {
   R.domElement.focus();
 }
 function restartGame() {
+  if (MP.active) { openMP(); return; }
   startGame();
 }
 function pauseGame() {
@@ -2289,9 +3395,9 @@ function pauseGame() {
   const place = P.fin || 1 + cars.filter(c => c.s > P.s).length;
   openModal('Paused', 'Resume', true,
     ['Time', time.toFixed(1) + 's'],
-    ['Place', ['1st', '2nd', '3rd', '4th'][place - 1]],
+    ['Place', ['1st', '2nd', '3rd', '4th'][place - 1] || `${place}th`],
     ['Top Speed', Math.round(maxSpdMph) + ' mph'],
-    ['Best', save.best ? save.best.toFixed(1) + 's' : '--']
+    ['Credits', `${save.credits} cr`]
   );
   setBodyState('paused');
 }
@@ -2301,19 +3407,37 @@ function resumeGame() {
   R.domElement.focus();
 }
 function returnTitle() {
+  if (MP.active) {
+    mpSend({ type: 'leave_room' });
+    return;
+  }
+  if (save.mode === 'endless' && totalDist >= 100 && !lastReward) {
+    const rw = getRaceReward(1, 1, true, totalDist);
+    save.credits += rw; lastReward = rw; store();
+  }
   state = 'title';
   clearInputs();
   silenceAudio();
   $('msg').textContent = '';
   $('submsg').textContent = '';
+  $('mpResultsBox').style.display = 'none';
   reset();
   updateLabels();
   setBodyState('title');
 }
 
 $('go').onclick = e => { e.currentTarget.blur(); startGame(); };
-$('modalPrimary').onclick = e => { e.currentTarget.blur(); if (state === 'paused') resumeGame(); else restartGame(); };
-$('modalRestart').onclick = e => { e.currentTarget.blur(); restartGame(); };
+$('modalPrimary').onclick = e => {
+  e.currentTarget.blur();
+  if (state === 'paused') resumeGame();
+  else if (MP.active) mpSend({ type: 'rematch' });
+  else restartGame();
+};
+$('modalRestart').onclick = e => {
+  e.currentTarget.blur();
+  if (MP.active) openMP();
+  else restartGame();
+};
 $('modalHome').onclick = e => { e.currentTarget.blur(); returnTitle(); };
 
 // =====================================================================
@@ -2327,7 +3451,11 @@ function tick(dt) {
     const curN = Math.ceil(count);
     if (curN < prevN) {
       if (curN > 0) { beep(460, 0.2, 0.16); $('msg').textContent = String(curN); }
-      else { beep(880, 0.35, 0.2); $('msg').textContent = 'GO!'; $('submsg').textContent = ''; state = 'playing'; setTimeout(() => { if (state === 'playing' && $('msg').textContent === 'GO!') $('msg').textContent = ''; }, 550); }
+      else if (!MP.active) {
+        beep(880, 0.35, 0.2); $('msg').textContent = 'GO!'; $('submsg').textContent = '';
+        state = 'playing';
+        setTimeout(() => { if (state === 'playing' && $('msg').textContent === 'GO!') $('msg').textContent = ''; }, 550);
+      }
     }
     return;
   }
@@ -2338,6 +3466,23 @@ function tick(dt) {
   const brakeIn = Boolean(held.B || keys.arrowdown || keys.s);
   const nitroIn = Boolean(held.N || keys[' ']);
 
+  if (MP.active) {
+    if (!mpIsMeSpectator() && state === 'playing') {
+      const inp = { seq: ++MP.seq, t: Date.now(), steer: steerIn, g: gasIn, b: brakeIn, n: nitroIn };
+      stepCarCore(P, inp, dt, getUpgradeStats(save.upgrades), MP.env, false);
+      MP.unacked.push(inp);
+      if (MP.unacked.length > 90) MP.unacked.shift();
+      const nowMs = performance.now();
+      if (nowMs - MP.lastInputSent >= 33) { // 30 Hz upstream input rate
+        MP.lastInputSent = nowMs;
+        mpSend({ type: 'input', seq: inp.seq, t: inp.t, steer: Number(inp.steer.toFixed(3)), g: inp.g, b: inp.b, n: inp.n });
+      }
+      const mph = Math.abs(P.v || 0) * 2.237;
+      if (mph > maxSpdMph) maxSpdMph = mph;
+    }
+    return;
+  }
+
   const prevS = P.s;
   stepCar(P, state === 'gameover' ? bot(P) : { steer: steerIn, g: gasIn, b: brakeIn, n: nitroIn }, dt);
   if (P.s > prevS) totalDist += P.s - prevS;
@@ -2346,7 +3491,6 @@ function tick(dt) {
 
   for (let i = 1; i < cars.length; i++) stepCar(cars[i], bot(cars[i]), dt);
 
-  // Car-to-car collisions with sparks & camera shake
   for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
     const a = cars[i], b = cars[j], dx = b.x - a.x, ds = b.s - a.s, d = Math.hypot(dx, ds);
     if (d < 3.25 && d > 0 && Math.abs(a.y - b.y) < 2.2) {
@@ -2363,14 +3507,18 @@ function tick(dt) {
         if (c === P) {
           state = 'gameover';
           const isBest = !save.best || time < save.best;
-          if (isBest) { save.best = time; store(); }
+          if (isBest) save.best = time;
+          lastReward = getRaceReward(c.fin, 4, false, totalDist);
+          save.credits += lastReward;
+          store();
+          updateLabels();
           beep(c.fin === 1 ? 660 : 330, 0.45, 0.22, 'triangle');
           const placeLabel = ['1st Place!', '2nd Place', '3rd Place', '4th Place'][c.fin - 1];
           openModal(c.fin === 1 ? 'Victory!' : placeLabel, 'Race Again', false,
             ['Finish Time', time.toFixed(2) + 's'],
             ['Place', ['1st', '2nd', '3rd', '4th'][c.fin - 1]],
             ['Top Speed', Math.round(maxSpdMph) + ' mph'],
-            [isBest ? 'New Best!' : 'Best Time', save.best.toFixed(2) + 's']
+            [isBest ? 'Reward (Best!)' : 'Credits Earned', `+${lastReward} cr`]
           );
           setTimeout(() => { if (state === 'gameover') setBodyState('gameover'); }, 650);
         }
@@ -2381,67 +3529,153 @@ function tick(dt) {
   }
 }
 
-const eye = new T.Vector3(), look = new T.Vector3();
+const eye = new T.Vector3(), look = new T.Vector3(), projV = new T.Vector3();
+function mpInterpolateRemote(rc, targetTime) {
+  const buf = rc.buf;
+  if (!buf.length) return;
+  let s0 = buf[0], s1 = buf[buf.length - 1];
+  if (targetTime <= s0.t) {
+    s0 = s1 = buf[0];
+  } else if (targetTime >= s1.t) {
+    // Controlled short extrapolation up to 120ms
+    const dtEx = clamp((targetTime - s1.t) / 1000, 0, 0.12);
+    const a = s1.a;
+    rc.x = a[1] + a[4] * dtEx; rc.s = a[2] + a[5] * dtEx; rc.y = a[3] + a[6] * dtEx;
+    rc.vx = a[4]; rc.vs = a[5]; rc.vy = a[6]; rc.yaw = a[7]; rc.steer = a[8];
+    rc.v = a[9]; rc.n = a[10]; rc.boost = !!a[11]; rc.air = !!a[12];
+    rc.armor = a[13]; rc.maxArmor = a[14]; rc.susp = a[19]; rc.drift = a[20];
+    return;
+  } else {
+    for (let i = 0; i < buf.length - 1; i++) {
+      if (buf[i].t <= targetTime && buf[i + 1].t >= targetTime) { s0 = buf[i]; s1 = buf[i + 1]; break; }
+    }
+  }
+  const span = Math.max(1, s1.t - s0.t);
+  const u = clamp((targetTime - s0.t) / span, 0, 1);
+  const a0 = s0.a, a1 = s1.a;
+  const lerp = (p, q) => p + (q - p) * u;
+  rc.x = lerp(a0[1], a1[1]); rc.s = lerp(a0[2], a1[2]); rc.y = lerp(a0[3], a1[3]);
+  rc.vx = lerp(a0[4], a1[4]); rc.vs = lerp(a0[5], a1[5]); rc.vy = lerp(a0[6], a1[6]);
+  rc.yaw = lerp(a0[7], a1[7]); rc.steer = lerp(a0[8], a1[8]); rc.v = lerp(a0[9], a1[9]);
+  rc.n = lerp(a0[10], a1[10]); rc.boost = !!a1[11]; rc.air = !!a1[12];
+  rc.armor = a1[13]; rc.maxArmor = a1[14]; rc.susp = lerp(a0[19], a1[19]); rc.drift = lerp(a0[20], a1[20]);
+}
+
+function drawCarVisual(meshObj, x, y, s, w, v, steer, boost, air, vy, lat, dt, t, idx, aoSlot, windBase) {
+  meshObj.g.position.set(x, y, -s);
+  const fx = Math.sin(w), fs = Math.cos(w);
+  const slope = Math.atan2(H(x + fx * 2, s + fs * 2) - H(x - fx * 2, s - fs * 2), 4);
+  meshObj.pitch = (meshObj.pitch || 0) + ((air ? clamp(vy * 0.025, -0.3, 0.3) : slope) - (meshObj.pitch || 0)) * Math.min(1, dt * 7);
+  meshObj.g.rotation.set(meshObj.pitch, -w, 0);
+  meshObj.roll = (meshObj.roll || 0) + (steer * clamp(v / 60, 0, 1) * 0.11 - (meshObj.roll || 0)) * Math.min(1, dt * 6);
+  meshObj.b.rotation.set(clamp((v - (meshObj.v0 || v)) / Math.max(dt, 0.001) * 0.0022, -0.08, 0.08), 0, meshObj.roll);
+  meshObj.v0 = v;
+  for (const q of meshObj.wheels) {
+    const wx = x + fs * q.e * 1.32 - fx * q.z, ws = s - fx * q.e * 1.32 - fs * q.z;
+    q.p.position.y = 0.66 + (air ? -0.25 : clamp(H(wx, ws) - y + q.z * Math.sin(meshObj.pitch), -0.3, 0.3));
+    q.p.rotation.y = q.z < 0 ? -steer * 0.45 : 0;
+    q.w.rotation.x -= v * dt / 0.66;
+  }
+  const groundY = H(x, s);
+  meshObj.sh.position.set(x + fx * -0.2 + 0.35, groundY + 0.12, -s + 0.9);
+  if (aoSlot >= 0 && aoSlot < 4) U.uCar.value[aoSlot].set(x, -s, w, clamp(1 - (y - groundY) / 2, 0, 1));
+  meshObj.sh.rotation.set(-Math.PI / 2 + slope, -w - 0.18, 0);
+  const showFlames = boost || (meshObj === P && state === 'title');
+  for (let fi = 0; fi < meshObj.fl.length; fi++) {
+    const fm = meshObj.fl[fi];
+    fm.visible = showFlames;
+    if (showFlames) fm.scale.set(rnd(0.85, 1.18), rnd(0.85, 1.18), boost ? rnd(0.9, 1.55) : rnd(0.45, 0.72));
+  }
+  if (meshObj.flagObj && state !== 'paused') {
+    const windV = state === 'title' ? 16 : Math.max(v, windBase || 5);
+    meshObj.flagObj.update(windV, steer, t, Math.min(dt, 0.02), idx * 2.1);
+  }
+}
+
 function draw(a, dt, t) {
   const isNeon = U.uNeon.value > 0.5;
-  for (let idx = 0; idx < cars.length; idx++) {
-    const c = cars[idx];
-    const x = c.prev[0] + (c.x - c.prev[0]) * a;
-    const y = c.prev[1] + (c.y - c.prev[1]) * a;
-    const s = c.prev[2] + (c.s - c.prev[2]) * a;
-    const w = c.prev[3] + (c.yaw - c.prev[3]) * a;
-    const v = c.v || 0;
-    c.g.position.set(x, y, -s);
-    const fx = Math.sin(w), fs = Math.cos(w);
-    const slope = Math.atan2(H(x + fx * 2, s + fs * 2) - H(x - fx * 2, s - fs * 2), 4);
-    c.pitch += ((c.air ? clamp(c.vy * 0.025, -0.3, 0.3) : slope) - c.pitch) * Math.min(1, dt * 7);
-    c.g.rotation.set(c.pitch, -w, 0);
-    c.roll += (c.steer * clamp(v / 60, 0, 1) * 0.11 - c.roll) * Math.min(1, dt * 6);
-    c.b.rotation.set(clamp((v - (c.v0 || 0)) / dt * 0.0022, -0.08, 0.08), 0, c.roll);
-    for (const q of c.wheels) {
-      const wx = x + fs * q.e * 1.32 - fx * q.z, ws = s - fx * q.e * 1.32 - fs * q.z;
-      q.p.position.y = 0.66 + (c.air ? -0.25 : clamp(H(wx, ws) - y + q.z * Math.sin(c.pitch), -0.3, 0.3));
-      q.p.rotation.y = q.z < 0 ? -c.steer * 0.45 : 0;
-      q.w.rotation.x -= v * dt / 0.66;
-    }
-    const groundY = H(x, s);
-    c.sh.position.set(x + fx * -0.2 + 0.35, groundY + 0.12, -s + 0.9);
-    U.uCar.value[idx].set(x, -s, w, clamp(1 - (y - groundY) / 2, 0, 1));
-    c.sh.rotation.set(-Math.PI / 2 + slope, -w - 0.18, 0);
+  dmgFlashAmt = Math.max(0, dmgFlashAmt - dt * 2.8);
+  $('dmgFlash').style.opacity = dmgFlashAmt.toFixed(2);
 
-    // Show iconic 4-pipe flames on nitro (and subtle idling hero flare on title screen!)
-    const showFlames = c.boost || (c === P && state === 'title');
-    for (let fi = 0; fi < c.fl.length; fi++) {
-      const fm = c.fl[fi];
-      fm.visible = showFlames;
-      if (showFlames) {
-        const lenScale = c.boost ? rnd(0.9, 1.55) : rnd(0.45, 0.72);
-        fm.scale.set(rnd(0.85, 1.18), rnd(0.85, 1.18), lenScale);
+  // Smooth exponential decay of server reconciliation residual offset
+  const decay = Math.exp(-dt * 12);
+  MP.predErrX *= decay; MP.predErrS *= decay;
+
+  let focusPos = P.g.position, focusYaw = -P.g.rotation.y, focusV = P.v || 0, focusBoost = P.boost, focusSteer = P.steer;
+
+  if (MP.active) {
+    const envWind = MP.env ? MP.env.windStrength : 5;
+    const isSpec = mpIsMeSpectator();
+    if (!isSpec) {
+      drawCarVisual(P, P.x + MP.predErrX, P.y, P.s + MP.predErrS, P.yaw, P.v || 0, P.steer, P.boost, P.air, P.vy, P.lat || 0, dt, t, 0, 0, envWind);
+    }
+    const interpDelay = clamp(90 + MP.jitterMs * 1.4, 70, 220);
+    const renderServerTime = Date.now() + MP.clockOffset - interpDelay;
+    const remotes = [];
+    for (const rc of MP.remoteCars.values()) {
+      mpInterpolateRemote(rc, renderServerTime);
+      remotes.push(rc);
+    }
+    // Feed closest 3 remote cars into shader AO slots [1..3]
+    remotes.sort((u, v) => Math.hypot(u.x - P.x, u.s - P.s) - Math.hypot(v.x - P.x, v.s - P.s));
+    for (let i = 0; i < 4; i++) if (isSpec || i > 0) U.uCar.value[i].set(9999, 9999, 0, 0);
+    for (let i = 0; i < remotes.length; i++) {
+      const rc = remotes[i];
+      drawCarVisual(rc.mesh, rc.x, rc.y, rc.s, rc.yaw, rc.v, rc.steer, rc.boost, rc.air, rc.vy, 0, dt, t, i + 1, i < 3 ? i + 1 : -1, envWind);
+      if (Math.abs(rc.s - focusPos.z * -1) < 96 && !rc.air && Math.random() < Math.abs(rc.v) / 52) {
+        dust.add(rc.x + rnd(-1.4, 1.4), rc.y + 0.35, -rc.s + rnd(-1, 1), (MP.env.windX || 0) * envWind * 0.4, rnd(0.7, 2.5), rnd(-1, 2), isNeon ? 0.78 : 0.96, isNeon ? 0.66 : 0.63, isNeon ? 0.76 : 0.34, 0.65, rnd(0.55, 1.15), 2.5);
       }
     }
-
-    // Dynamic Verlet cloth flags (player + rival armored truck!)
-    if (c.flagObj && state !== 'paused') {
-      const windV = state === 'title' ? 16 : Math.max(v, 5);
-      c.flagObj.update(windV, c.steer, t, Math.min(dt, 0.02), idx * 2.1);
+    if (isSpec && remotes.length) {
+      const tgt = remotes[MP.specIdx % remotes.length];
+      focusPos = tgt.mesh.g.position;
+      focusYaw = -tgt.mesh.g.rotation.y;
+      focusV = tgt.v; focusBoost = tgt.boost; focusSteer = tgt.steer;
+      $('specName').textContent = tgt.name;
     }
-
-    // Rich billowing orange desert dust plumes & glowing nitro sparks
-    if ((state === 'playing' || state === 'title') && Math.abs(s - P.s) < 92) {
-      const speedFac = state === 'title' ? 0.35 : (Math.abs(v) / 48 + Math.abs(c.lat || 0) / 14);
-      if (!c.air && Math.random() < speedFac) {
-        const side = Math.random() < 0.5 ? -1.3 : 1.3;
-        const dx = x - fx * 2.2 + fs * side + rnd(-0.4, 0.4), dz = -(s - fs * 2.2 - fx * side) + rnd(-0.4, 0.4);
-        dust.add(dx, y + 0.35, dz, rnd(-2.2, 2.2), rnd(0.7, 2.9), rnd(-1.2, 2.2), isNeon ? 0.78 : 0.96, isNeon ? 0.66 : 0.63, isNeon ? 0.76 : 0.34, 0.72, rnd(0.55, 1.25), 2.8);
+    // Projected floating nameplates (guarded with v.z in [-1, 1])
+    const vw = innerWidth, vh = innerHeight;
+    for (const rc of remotes) {
+      const tag = MP.tagEls.get(rc.id);
+      if (!tag) continue;
+      projV.set(rc.x, rc.y + 3.0, -rc.s).project(cam);
+      const dist = Math.hypot(rc.x - focusPos.x, -rc.s - focusPos.z);
+      if (projV.z >= -1 && projV.z <= 1 && dist < 130) {
+        const sx = (projV.x * 0.5 + 0.5) * vw;
+        const sy = (-projV.y * 0.5 + 0.5) * vh;
+        tag.style.transform = `translate3d(${Math.round(sx - 28)}px,${Math.round(sy - 14)}px,0)`;
+        tag.style.display = 'block';
+      } else {
+        tag.style.display = 'none';
       }
-      if (showFlames && Math.random() < (c.boost ? 0.95 : 0.25)) {
-        glow.add(x - fx * 3.0 + rnd(-0.6, 0.6), y + 0.78, -(s - fs * 3.0), rnd(-1.8, 1.8), rnd(-0.8, 2.2), rnd(3, 9), isNeon ? 0.2 : 1, isNeon ? 0.68 : 0.52, isNeon ? 1 : 0.08, 0.42, 0.26, 0);
+    }
+  } else {
+    for (let idx = 0; idx < cars.length; idx++) {
+      const c = cars[idx];
+      const x = c.prev[0] + (c.x - c.prev[0]) * a;
+      const y = c.prev[1] + (c.y - c.prev[1]) * a;
+      const s = c.prev[2] + (c.s - c.prev[2]) * a;
+      const w = c.prev[3] + (c.yaw - c.prev[3]) * a;
+      const v = c.v || 0;
+      drawCarVisual(c, x, y, s, w, v, c.steer, c.boost, c.air, c.vy, c.lat || 0, dt, t, idx, idx, 5);
+      const fx = Math.sin(w), fs = Math.cos(w);
+      if ((state === 'playing' || state === 'title') && Math.abs(s - P.s) < 92) {
+        const speedFac = state === 'title' ? 0.35 : (Math.abs(v) / 48 + Math.abs(c.lat || 0) / 14);
+        if (!c.air && Math.random() < speedFac) {
+          const side = Math.random() < 0.5 ? -1.3 : 1.3;
+          const dx = x - fx * 2.2 + fs * side + rnd(-0.4, 0.4), dz = -(s - fs * 2.2 - fx * side) + rnd(-0.4, 0.4);
+          dust.add(dx, y + 0.35, dz, rnd(-2.2, 2.2), rnd(0.7, 2.9), rnd(-1.2, 2.2), isNeon ? 0.78 : 0.96, isNeon ? 0.66 : 0.63, isNeon ? 0.76 : 0.34, 0.72, rnd(0.55, 1.25), 2.8);
+        }
+        const showFlames = c.boost || (c === P && state === 'title');
+        if (showFlames && Math.random() < (c.boost ? 0.95 : 0.25)) {
+          glow.add(x - fx * 3.0 + rnd(-0.6, 0.6), y + 0.78, -(s - fs * 3.0), rnd(-1.8, 1.8), rnd(-0.8, 2.2), rnd(3, 9), isNeon ? 0.2 : 1, isNeon ? 0.68 : 0.52, isNeon ? 1 : 0.08, 0.42, 0.26, 0);
+        }
       }
     }
   }
 
-  // Hero cinematic chase camera (low behind turquoise car framing truck, canyon cliffs & blazing sunset!)
-  const v = P.v || 0, p = P.g.position, w = -P.g.rotation.y * 0.72;
+  // Hero cinematic chase camera
+  const v = focusV, p = focusPos, w = focusYaw * 0.72;
   if (state === 'title') {
     const sway = Math.sin(t * 0.42) * 1.1;
     eye.set(p.x + sway - 0.3, p.y + 3.85 + Math.cos(t * 0.35) * 0.14, p.z + 11.4);
@@ -2454,12 +3688,12 @@ function draw(a, dt, t) {
   if (cam.position.distanceTo(eye) > 40) cam.position.copy(eye);
   cam.position.lerp(eye, Math.min(1, dt * (state === 'title' ? 5 : 8)));
   shake *= Math.exp(-dt * 5.5);
-  const j = shake * 0.45 + (P.boost ? 0.055 : 0);
+  const j = shake * 0.45 + (focusBoost ? 0.055 : 0);
   cam.position.x += rnd(-j, j);
   cam.position.y += rnd(-j, j);
   cam.lookAt(look);
-  cam.rotateZ(-P.steer * 0.025);
-  const targetFov = (state === 'title' ? 62 : 66 + Math.max(v, 0) * 0.17 + (P.boost ? 11 : 0));
+  cam.rotateZ(-focusSteer * 0.025);
+  const targetFov = (state === 'title' ? 62 : 66 + Math.max(v, 0) * 0.17 + (focusBoost ? 11 : 0));
   cam.fov += (targetFov - cam.fov) * Math.min(1, dt * 5);
   cam.updateProjectionMatrix();
   sky.position.copy(cam.position);
@@ -2470,14 +3704,18 @@ function draw(a, dt, t) {
     m.visible = m.userData.s > -p.z - 150 && m.userData.s < -p.z + 390 && !(m.userData.dry && isNeon) && !(m.userData.neon && !isNeon);
   }
   if (state !== 'paused') {
-    if (Math.random() < 0.45) dust.add(p.x + rnd(-22, 22), p.y + rnd(0.2, 5.5), p.z - rnd(6, 48), rnd(4, 9), rnd(-0.2, 0.5), 0, isNeon ? 0.85 : 1.0, isNeon ? 0.75 : 0.72, isNeon ? 0.85 : 0.42, 0.16, 1.5, 0);
+    const storm = MP.active && !isNeon ? (MP.env.sandstorm || 0) : 0;
+    const wx = MP.active ? (MP.env.windX || 1) * (MP.env.windStrength || 5) : 6.5;
+    if (Math.random() < (0.45 + storm * 0.5)) {
+      dust.add(p.x + rnd(-22, 22), p.y + rnd(0.2, 5.5), p.z - rnd(6, 48), wx, rnd(-0.2, 0.5), 0, isNeon ? 0.85 : 1.0, isNeon ? 0.75 : 0.72, isNeon ? 0.85 : 0.42, 0.16 + storm * 0.16, 1.5 + storm * 1.4, 0);
+    }
+    if (!isNeon && MP.active) sc.fog.far = 520 - storm * 190;
     dust.step(dt);
     glow.step(dt);
   }
   FT.value = t % 100;
   if (state === 'playing' || state === 'gameover') tracks();
 
-  // MOD 05: Texel-snapped camera-following directional shadow frustum
   if (!isSoftwareGl && sun.castShadow) snapShadow(p.x, p.y, p.z, isNeon);
   else sun.position.set(isNeon ? -45 : -18, isNeon ? 62 : 34, -100).add(p);
 
@@ -2485,7 +3723,7 @@ function draw(a, dt, t) {
 }
 
 // =====================================================================
-// Main Loop with Software-GL `afterDraw()` pacing & adaptive quality
+// Main Loop with Software-GL pacing & adaptive quality
 // =====================================================================
 let last = performance.now(), acc = 0, fr = 0, ft = 0, hu = 0, stopped = false;
 function frame(now) {
@@ -2496,7 +3734,6 @@ function frame(now) {
   while (acc >= 1 / 60) { tick(1 / 60); acc -= 1 / 60; }
   draw(state === 'paused' ? 1 : acc * 60, dt, now / 1000);
 
-  // Adaptive quality when set to 'auto' on real GPUs
   if (!isSoftwareGl && save.qual === 'auto') {
     fr++; ft += real;
     if (ft > 2.5) {
@@ -2513,24 +3750,60 @@ function frame(now) {
     }
   }
 
-  // Throttled HUD DOM updates (~12 Hz)
   hu += dt;
   if (hu >= 0.08) {
     hu = 0;
     const v = Math.abs(P.v || 0);
-    const place = P.fin || 1 + cars.filter(c => c.s > P.s).length;
-    const suf = ['st', 'nd', 'rd', 'th'][place - 1];
-    $('pos').innerHTML = `${place}<small>${suf}</small>`;
-    $('spd').innerHTML = `${Math.round(v * 2.237)}<span>mph</span>`;
-    $('time').textContent = time.toFixed(1) + 's';
-    $('progLabel').textContent = save.mode === 'race' ? `GATE ${clamp(P.s / GATE_STEP | 0, 0, 7)}/7` : `${Math.round(totalDist)}M`;
+    let place = 1;
+    if (MP.active) {
+      const ranked = [];
+      if (!mpIsMeSpectator()) ranked.push({ id: MP.id, name: save.playerName, s: P.s, cp: P.cp || 0, lap: P.lap || 1, fin: P.fin || 0, me: true });
+      for (const rc of MP.remoteCars.values()) ranked.push({ id: rc.id, name: rc.name, s: rc.s, cp: rc.cp || 0, lap: rc.lap || 1, fin: rc.fin || 0, me: false });
+      ranked.sort((a, b) => {
+        if (a.fin && b.fin) return a.fin - b.fin;
+        if (a.fin) return -1; if (b.fin) return 1;
+        if (a.lap !== b.lap) return b.lap - a.lap;
+        if (a.cp !== b.cp) return b.cp - a.cp;
+        return b.s - a.s;
+      });
+      const myIdx = ranked.findIndex(r => r.me);
+      place = myIdx >= 0 ? myIdx + 1 : 1;
+      const bd = $('mpBoard');
+      bd.textContent = '';
+      for (let i = 0; i < Math.min(5, ranked.length); i++) {
+        const row = el('div', ranked[i].me ? 'mb-row me' : 'mb-row');
+        row.appendChild(el('span', '', `${i + 1}. ${ranked[i].name}`));
+        row.appendChild(el('span', '', ranked[i].fin ? 'FIN' : `G${ranked[i].cp}`));
+        bd.appendChild(row);
+      }
+      if (myIdx >= 5) {
+        const row = el('div', 'mb-row me');
+        row.appendChild(el('span', '', `${myIdx + 1}. ${ranked[myIdx].name}`));
+        row.appendChild(el('span', '', `G${ranked[myIdx].cp}`));
+        bd.appendChild(row);
+      }
+    } else {
+      place = P.fin || 1 + cars.filter(c => c.s > P.s).length;
+    }
+    const suf = place === 1 ? 'st' : place === 2 ? 'nd' : place === 3 ? 'rd' : 'th';
+    $('pos').textContent = '';
+    $('pos').appendChild(document.createTextNode(String(place)));
+    $('pos').appendChild(el('small', '', suf));
+    $('spd').textContent = '';
+    $('spd').appendChild(document.createTextNode(String(Math.round(v * 2.237))));
+    $('spd').appendChild(el('span', '', 'mph'));
+    $('time').textContent = (MP.active ? MP.lastRaceTime : time).toFixed(1) + 's';
+    $('progLabel').textContent = (MP.active && MP.room?.mode === 'freeroam') ? 'FREE-ROAM' : save.mode === 'race' || MP.active ? `GATE ${clamp(P.s / GATE_STEP | 0, 0, 7)}/7` : `${Math.round(totalDist)}M`;
     const bend = cx(P.s + 80) - cx(P.s);
     const turnEl = $('turn');
     turnEl.textContent = bend > 9 ? 'RIGHT ▶' : bend < -9 ? '◀ LEFT' : 'STRAIGHT ▲';
     turnEl.classList.toggle('alert', Math.abs(bend) > 14);
-    $('bar').firstChild.style.width = (save.mode === 'race' ? clamp(P.s / LEN * 100, 0, 100) : ((totalDist % 400) / 4)) + '%';
+    $('bar').firstChild.style.width = (save.mode === 'race' || MP.active ? clamp(P.s / LEN * 100, 0, 100) : ((totalDist % 400) / 4)) + '%';
     $('nb').firstChild.style.width = (P.n * 100).toFixed(1) + '%';
     $('nb').classList.toggle('active', P.boost);
+    const armRatio = clamp((P.armor ?? 100) / Math.max(1, P.maxArmor || 100), 0, 1);
+    $('arm').firstChild.style.width = (armRatio * 100).toFixed(1) + '%';
+    $('arm').classList.toggle('low', armRatio < 0.35);
 
     if (AC && !save.mute) {
       const g = Math.min(5, v / 13 | 0), rpm = v / 13 - g;
@@ -2543,7 +3816,7 @@ function frame(now) {
       set(au.wind, on * (v / 350 + Math.abs(P.lat || 0) / 60));
       set(au.nit, P.boost ? 0.24 * on : 0);
       set(au.turbo.o.frequency, 520 + v * 18); set(au.turbo.g, P.boost ? 0.025 * on : 0);
-      const near = Math.min(...cars.slice(1).map(c => Math.hypot(c.x - P.x, c.s - P.s)));
+      const near = MP.active ? 99 : Math.min(...cars.slice(1).map(c => Math.hypot(c.x - P.x, c.s - P.s)));
       set(au.foe.o.frequency, 68 + v); set(au.foe.g, on * Math.max(0, 0.038 - near * 0.001));
     }
   }
@@ -2552,12 +3825,15 @@ function frame(now) {
   else requestAnimationFrame(frame);
 }
 
-// Boot sequence + ?autostart=1 support for direct verification
+// Boot sequence + ?autostart=1 & ?room=XXXXXX support
 reset();
 setBodyState('title');
 if (new URLSearchParams(location.search).get('autostart') === '1') {
   startGame();
   count = 0; state = 'playing'; $('msg').textContent = ''; $('submsg').textContent = '';
+}
+if (MP.pendingJoinCode) {
+  openMP();
 }
 requestAnimationFrame(frame);
 </script>
